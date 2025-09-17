@@ -9,11 +9,14 @@ import { Email as EmailIcon } from '@openedx/paragon/icons';
 import SectionSubHeader from '../../generic/section-sub-header';
 import { INVITE_STUDENTS_LINK_ID } from './constants';
 import messages from './messages';
+import CustomCourseNumberField from './CustomCourseNumberField';
 
 const BasicSection = ({
   org,
   courseNumber,
   run,
+  customCourseNumber,
+  onChange,
   lmsLinkForAboutPage,
   marketingEnabled,
   courseDisplayName,
@@ -69,7 +72,6 @@ const BasicSection = ({
       value: run,
     },
   ];
-
   const renderBasicInfo = (info) => (
     <li key={info.prefix}>
       <h4 className="mb-0 text-black">{info.label}</h4>
@@ -133,6 +135,13 @@ const BasicSection = ({
       <ul className="basic-info-list">
         {courseBasicInfo.map(renderBasicInfo)}
       </ul>
+      <div className="custom-course-number-field mb-3">
+        <CustomCourseNumberField
+          value={customCourseNumber}
+          onChange={onChange}
+          fieldName="customCourseNumber"
+        />
+      </div>
       {marketingEnabled ? renderPageBanner() : renderCoursePromotion()}
     </section>
   );
@@ -142,6 +151,8 @@ BasicSection.propTypes = {
   org: PropTypes.string.isRequired,
   courseNumber: PropTypes.string.isRequired,
   run: PropTypes.string.isRequired,
+  customCourseNumber: PropTypes.string,
+  onChange: PropTypes.func.isRequired,
   lmsLinkForAboutPage: PropTypes.string.isRequired,
   marketingEnabled: PropTypes.bool.isRequired,
   courseDisplayName: PropTypes.string.isRequired,
