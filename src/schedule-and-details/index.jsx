@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 import {
@@ -51,7 +51,6 @@ const ScheduleAndDetails = ({ intl, courseId }) => {
   const loadingSettingsStatus = useSelector(getLoadingSettingsStatus);
   const isLoading = loadingDetailsStatus === RequestStatus.IN_PROGRESS
     || loadingSettingsStatus === RequestStatus.IN_PROGRESS;
-
   const course = useModel('courseDetails', courseId);
   document.title = getPageHeadTitle(course?.name, intl.formatMessage(messages.headingTitle));
 
@@ -110,6 +109,7 @@ const ScheduleAndDetails = ({ intl, courseId }) => {
     org,
     courseId: courseNumber,
     run,
+    customCourseNumber,
     title,
     effort,
     endDate,
@@ -235,9 +235,11 @@ const ScheduleAndDetails = ({ intl, courseId }) => {
               <article>
                 <div>
                   <BasicSection
-                    org={org}
-                    courseNumber={courseNumber}
-                    run={run}
+                    org={courseDetails.org || ''}
+                    courseNumber={courseDetails.number || ''}
+                    run={courseDetails.run || ''}
+                    customCourseNumber={customCourseNumber || ''}
+                    onChange={handleValuesChange} 
                     lmsLinkForAboutPage={lmsLinkForAboutPage}
                     marketingEnabled={marketingEnabled}
                     courseDisplayName={courseDisplayName}
